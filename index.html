@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Valentine’s Day 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body {
+  margin:0;
+  font-family:'Comic Sans MS', cursive;
+  background: linear-gradient(135deg,#ffe6f2,#ffcccc);
+  text-align:center;
+  overflow-x:hidden;
+  overflow-y:hidden;
+}
+
+.page {
+  display:none;
+  padding:30px;
+  min-height:100vh;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+}
+
+.active {
+  display:flex;
+}
+
+h1 {
+  color:#e60073;
+  font-size:2em;
+  margin-bottom:10px;
+}
+
+h2 {
+  color:#ff4d88;
+  font-size:1.5em;
+  margin-bottom:15px;
+}
+
+p {
+  font-size:18px;
+  color:#333;
+  margin-bottom:20px;
+}
+
+button {
+  padding:12px 25px;
+  margin:10px;
+  border:none;
+  border-radius:25px;
+  font-size:16px;
+  cursor:pointer;
+  transition: all 0.3s;
+}
+
+.yes {
+  background:#ff4d88;
+  color:white;
+}
+
+.no {
+  background:#ddd;
+  position:absolute;
+}
+
+img {
+  width:100%;
+  max-width:250px;
+  border-radius:20px;
+  margin-bottom:15px;
+}
+
+/* Hearts + confetti */
+.heart, .confetti {
+  position:fixed;
+  bottom:-10px;
+  font-size:20px;
+  animation:float 6s linear infinite;
+}
+
+.confetti {
+  color:#ff4d88;
+  font-size:25px;
+}
+
+@keyframes float {
+  from{transform:translateY(0);opacity:1;}
+  to{transform:translateY(-100vh);opacity:0;}
+}
+</style>
+</head>
+<body>
+
+<!-- Page 1: Welcome -->
+<div class="page active" id="page1">
+  <h1>Happy Valentine’s Day 💖</h1>
+  <h2>Puskay Gulwareene 🌸</h2>
+  <img src="https://i.imgur.com/f0X6kY3.png" alt="Cute cat with flowers">
+  <p>Roses are red 🌹<br>Violets are blue 💙<br>Pacha’s heart beats just for you ❤️</p>
+  <button class="yes" onclick="nextPage(2)">YES</button>
+  <button class="no" onmouseover="run(this)">NO</button>
+</div>
+
+<!-- Page 2: Quiz -->
+<div class="page" id="page2">
+  <h2>Quick Valentine Quiz 😄💌</h2>
+  <div class="question">😍 Is Pacha cute?</div>
+  <button class="yes" onclick="nextPage(3)">YES</button>
+  <button class="no" onmouseover="run(this)">NO</button>
+
+  <div class="question">🍫 Will you accept chocolates from him?</div>
+  <button class="yes" onclick="nextPage(3)">YES</button>
+  <button class="no" onmouseover="run(this)">NO</button>
+
+  <div class="question">💐 Will you be Pacha’s Valentine?</div>
+  <button class="yes" onclick="celebrate()">YES</button>
+  <button class="no" onmouseover="run(this)">NO</button>
+</div>
+
+<!-- Page 3: Final Message -->
+<div class="page" id="page3">
+  <h1>YAYYYY! 💖</h1>
+  <p>You made Pacha the happiest guy 😌❤️<br>Happy Valentine’s Day! 🌹💌</p>
+  <img src="https://i.imgur.com/f0X6kY3.png" alt="Cute cat with flowers">
+  <a class="yes" id="waBtn" href="https://wa.me/?text=YES%20Pacha%20❤️%20Happy%20Valentine’s%20Day%20💐" target="_blank">💌 Send YES to Pacha on WhatsApp</a>
+</div>
+
+<script>
+// Page navigation
+function nextPage(num){
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page'+num).classList.add('active');
+}
+
+// NO button runs away
+function run(btn){
+  btn.style.left=Math.random()*(window.innerWidth-120)+"px";
+  btn.style.top=Math.random()*(window.innerHeight-120)+"px";
+}
+
+// Celebration with hearts + confetti
+function celebrate(){
+  nextPage(3);
+  for(let i=0;i<50;i++){
+    createHeart();
+    createConfetti();
+  }
+}
+
+function createHeart(){
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤️";
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=(Math.random()*20+15)+"px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+}
+
+function createConfetti(){
+  const c=document.createElement("div");
+  c.className="confetti";
+  const colors = ["💖","💘","💝","💞"];
+  c.innerHTML = colors[Math.floor(Math.random()*colors.length)];
+  c.style.left=Math.random()*100+"vw";
+  c.style.fontSize=(Math.random()*20+15)+"px";
+  document.body.appendChild(c);
+  setTimeout(()=>c.remove(),6000);
+}
+
+// Floating hearts continuously
+setInterval(()=>{
+  createHeart();
+},400);
+</script>
+
+</body>
+</html>
